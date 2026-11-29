@@ -332,12 +332,12 @@ p > strong:first-child {
 }
 
 /* Contact / Request Exchange become clear action buttons */
-p:has(> a[href="contact.html"]) {
+p:has(> a[href^="contact.html"]) {
     display: inline-block;
     margin: 0 0.75rem 0.75rem 0;
 }
 
-a[href="contact.html"] {
+a[href^="contact.html"] {
     display: inline-block;
     padding: 0.7rem 1.5rem;
     min-height: 2.75rem;
@@ -350,19 +350,19 @@ a[href="contact.html"] {
     transition: background-color 0.15s, color 0.15s;
 }
 
-a[href="contact.html"]:hover {
+a[href^="contact.html"]:hover {
     background: var(--brand-dark);
     border-color: var(--brand-dark);
     color: #ffffff;
 }
 
 /* second button ("Request Exchange") is the outlined version */
-p:has(> a[href="contact.html"]) + p:has(> a[href="contact.html"]) a {
+p:has(> a[href^="contact.html"]) + p:has(> a[href^="contact.html"]) a {
     color: var(--brand);
     background: var(--surface);
 }
 
-p:has(> a[href="contact.html"]) + p:has(> a[href="contact.html"]) a:hover {
+p:has(> a[href^="contact.html"]) + p:has(> a[href^="contact.html"]) a:hover {
     color: #ffffff;
     background: var(--brand);
     border-color: var(--brand);
@@ -416,14 +416,14 @@ footer p {
 
     #search + button,
     form button,
-    p:has(> a[href="contact.html"]),
-    a[href="contact.html"] {
+    p:has(> a[href^="contact.html"]),
+    a[href^="contact.html"] {
         width: 100%;
         margin-left: 0;
         text-align: center;
     }
 
-    p:has(> a[href="contact.html"]) {
+    p:has(> a[href^="contact.html"]) {
         display: block;
         margin-right: 0;
     }
