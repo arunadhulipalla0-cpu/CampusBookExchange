@@ -121,6 +121,16 @@ if (searchButton) {
             const article = document.createElement("article");
             article.className = "book-card";
 
+            if (book.photo) {
+            const image = document.createElement("img");
+
+            image.src = book.photo;
+            image.alt = "Photo of " + book.title;
+            image.className = "book-photo";
+
+            article.appendChild(image);
+        }
+
             const title = document.createElement("h3");
             title.textContent = book.title;
 
@@ -242,6 +252,22 @@ if (bookTitle) {
 
         document.getElementById("book-description").textContent =
             book.description;
+
+        if (book.photo) {
+        const image = document.createElement("img");
+
+        image.src = book.photo;
+        image.alt = "Photo of " + book.title;
+        image.className = "book-photo";
+
+        const bookTitleElement =
+            document.getElementById("book-title");
+
+        bookTitleElement.insertAdjacentElement(
+            "afterend",
+            image
+        );
+    }
 
 
         // Send the correct book to the Contact page
@@ -369,7 +395,6 @@ if (postBookForm) {
 
         event.preventDefault();
 
-
         const title =
             document.getElementById("book-title").value.trim();
 
@@ -381,6 +406,12 @@ if (postBookForm) {
 
         const condition =
             document.getElementById("condition").value;
+
+        const photoInput =
+            document.getElementById("book-photo");
+
+        const photoFile =
+            photoInput.files[0];
 
         const status =
             document.getElementById("post-status");
@@ -410,53 +441,77 @@ if (postBookForm) {
         }
 
 
-        const newBook = {
+        function saveBook(photoData) {
 
-            id: "book-" + Date.now(),
+            const newBook = {
 
-            title: title,
+                id: "book-" + Date.now(),
 
-            course: course,
+                title: title,
 
-            price: price,
+                course: course,
 
-            condition: formatCondition(condition),
+                price: price,
 
-            edition: "Not specified",
+                condition: formatCondition(condition),
 
-            seller: "Student Seller",
+                edition: "Not specified",
 
-            description:
-                "This textbook was posted by a student on Campus Book Exchange."
-        };
+                seller: "Student Seller",
 
+                description:
+                    "This textbook was posted by a student on Campus Book Exchange.",
 
-        const postedBooks =
-            getPostedBooks();
-
-        postedBooks.push(newBook);
+                photo: photoData
+            };
 
 
-        // Save the book in the browser
-        localStorage.setItem(
-            "postedBooks",
-            JSON.stringify(postedBooks)
-        );
+            const postedBooks =
+                getPostedBooks();
+
+            postedBooks.push(newBook);
 
 
-        status.textContent =
-            "Book posted successfully!";
+            // Save the book in the browser
+            localStorage.setItem(
+                "postedBooks",
+                JSON.stringify(postedBooks)
+            );
 
 
-        postBookForm.reset();
+            status.textContent =
+                "Book posted successfully!";
 
 
-        // Open the new book after posting
-        setTimeout(function () {
+            postBookForm.reset();
 
-            window.location.href =
-                "book-details.html?id=" + newBook.id;
 
-        }, 700);
+            // Open the new book after posting
+            setTimeout(function () {
+
+                window.location.href =
+                    "book-details.html?id=" + newBook.id;
+
+            }, 700);
+        }
+
+
+        // Read the selected book photo
+        if (photoFile) {
+
+            const reader =
+                new FileReader();
+
+            reader.onload = function (event) {
+
+                saveBook(event.target.result);
+            };
+
+            reader.readAsDataURL(photoFile);
+
+        } else {
+
+            saveBook("");
+        }
     });
 }
